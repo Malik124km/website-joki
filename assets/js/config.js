@@ -21,7 +21,7 @@ window.SITE = {
 
   // Kunci publik untuk memeriksa link status terverifikasi (halaman status.html).
   // Isi dengan hasil dari alat admin (folder malik-store-admin). Selama null, status.html belum aktif.
-  publicKey: null,
+  publicKey: {"kty":"EC","crv":"P-256","x":"kNj-S0cKMZBhgz2XNRQ9ghNQI2zzjxAZRwKBVprjnJA","y":"_-RQqQAGs9KCwEPeQRClNaneFVesOLebIDt1fSZLLR8"},
 
   packages: [
     {
