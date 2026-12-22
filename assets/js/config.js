@@ -14,6 +14,15 @@ window.SITE = {
   qris: "assets/img/qris-malik-store.jpeg",
   merchantName: "MALIK STORE",
 
+  // Kode unik pembayaran: bertambah otomatis dari 0 sampai uniqueMax lalu kembali ke 0.
+  // Berganti tiap uniqueStepSeconds detik (tanpa server dan tanpa menyimpan apa pun).
+  uniqueMax: 200,
+  uniqueStepSeconds: 20,
+
+  // Kunci publik untuk memeriksa link status terverifikasi (halaman status.html).
+  // Isi dengan hasil dari alat admin (folder malik-store-admin). Selama null, status.html belum aktif.
+  publicKey: null,
+
   packages: [
     {
       id: "simpel",

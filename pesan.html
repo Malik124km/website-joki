@@ -92,6 +92,7 @@
             <div class="amount">
               <small>Nominal yang dibayar</small>
               <strong id="nominal">Rp0</strong>
+              <span class="mono" id="nominalRinci" style="display:block;margin-top:.2rem"></span>
               <div class="copy-row">
                 <code id="nominalAngka">0</code>
                 <button type="button" class="btn btn-line btn-small" id="btnSalin">Salin nominal</button>
@@ -100,7 +101,8 @@
             <ol class="howto">
               <li>Buka aplikasi bank atau e-wallet, pilih scan QRIS.</li>
               <li>Cek nama merchant: <strong id="merchant">MALIK STORE</strong>.</li>
-              <li>Ketik nominal persis seperti di atas, lalu bayar.</li>
+              <li>Ketik nominal persis seperti di atas (sudah termasuk kode unik), lalu bayar.</li>
+              <li>Bayar dalam 30 menit setelah halaman ini dibuka, supaya kode unik tidak tertukar.</li>
               <li>Screenshot bukti pembayaranmu.</li>
             </ol>
           </div>
@@ -136,7 +138,7 @@
           <li><i></i><div><strong>Pengerjaan dimulai</strong><small>Setelah pembayaran dikonfirmasi.</small></div></li>
         </ol>
 
-        <p style="margin-bottom:1.2rem;color:var(--muted)">Pembayaran dianggap sah setelah admin membalas konfirmasi di WhatsApp. Simpan bukti pesanan ini sampai konfirmasi datang.</p>
+        <p style="margin-bottom:1.2rem;color:var(--muted)">Setelah admin mencocokkan pembayaranmu, kamu akan menerima <strong>link status terverifikasi</strong> lewat WhatsApp yang bisa dibuka dan dicetak sebagai bukti. Simpan bukti pesanan ini sampai link itu datang.</p>
 
         <div class="actions">
           <a class="btn btn-jam" id="btnWa" target="_blank" rel="noopener">Kirim bukti ke WhatsApp</a>
@@ -167,11 +169,12 @@
       <ul class="foot-links">
         <li><a href="harga.html">Harga</a></li>
         <li><a href="faq.html">FAQ</a></li>
+        <li><a href="status.html">Cek status</a></li>
         <li><a href="privasi.html">Privasi dan syarat</a></li>
         <li><a data-wa="Saya ingin bertanya sebelum memesan.">WhatsApp</a></li>
       </ul>
     </div>
-    <p class="foot-small">&copy; <span data-year>2026</span> Malik Store all rights reseerved.</p>
+    <p class="foot-small">&copy; <span data-year>2026</span> Malik Store. Tanpa login, tanpa menyimpan data pelanggan.</p>
   </div>
 </footer>
 

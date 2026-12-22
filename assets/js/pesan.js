@@ -6,7 +6,7 @@
     Tidak ada fetch, localStorage, sessionStorage, cookie, atau pengiriman ke server.
     Muat ulang atau tutup halaman = data hilang.
   */
-  var state = { step: 1, pkg: null, nama: "", topik: "", deadline: "", catatan: "", code: "" };
+  var state = { step: 1, pkg: null, nama: "", topik: "", deadline: "", catatan: "", code: "", unique: 0, total: 0 };
 
   var $ = function (id) { return document.getElementById(id); };
   var panels = document.querySelectorAll("[data-step]");
@@ -19,6 +19,17 @@
     (window.crypto || window.msCrypto).getRandomValues(buf);
     for (var i = 0; i < 5; i++) out += abc[buf[i] % abc.length];
     return out;
+  }
+
+  /*
+    Kode unik 0..uniqueMax yang berputar kembali ke 0 setelah mencapai batas.
+    Dihitung dari jam perangkat, jadi tidak perlu server atau penyimpanan apa pun.
+    Dua pesanan bertabrakan hanya jika dibuat pada detik yang sama atau terpaut kelipatan satu putaran penuh.
+  */
+  function uniqueCode() {
+    var max = S.uniqueMax || 200;
+    var step = (S.uniqueStepSeconds || 20) * 1000;
+    return Math.floor(Date.now() / step) % (max + 1);
   }
 
   function tgl(v) {
@@ -56,7 +67,8 @@
   function renderSummary() {
     var p = state.pkg;
     $("sumPaket").textContent = p ? p.name : "Belum dipilih";
-    $("sumTotal").textContent = p ? (p.price === null ? "Disepakati" : MS.rupiah(p.price)) : "Rp0";
+    var shown = p && p.price !== null && state.step >= 2 && state.total ? state.total : (p ? p.price : 0);
+    $("sumTotal").textContent = p ? (p.price === null ? "Disepakati" : MS.rupiah(shown)) : "Rp0";
     var d = $("deadline").value;
     $("sumDeadline").textContent = d ? tgl(d) : "Belum diisi";
     $("btnLanjut").textContent = p && p.price === null ? "Tanya dulu lewat WhatsApp" : "Lanjut ke pembayaran";
@@ -121,22 +133,27 @@
     }
 
     state.code = makeCode();
+    state.unique = uniqueCode();
+    state.total = state.pkg.price + state.unique;
     $("qrisImg").src = S.qris;
     $("merchant").textContent = S.merchantName;
-    $("nominal").textContent = MS.rupiah(state.pkg.price);
-    $("nominalAngka").textContent = String(state.pkg.price);
+    $("nominal").textContent = MS.rupiah(state.total);
+    $("nominalAngka").textContent = String(state.total);
+    $("nominalRinci").textContent = MS.rupiah(state.pkg.price) + " + kode unik " + MS.rupiah(state.unique);
+    state.step = 2;
+    renderSummary();
     go(2);
   });
 
   /* ---------- langkah 2 ---------- */
-  $("btnKembali").addEventListener("click", function () { go(1); });
+  $("btnKembali").addEventListener("click", function () { state.step = 1; renderSummary(); go(1); });
 
   $("chkBayar").addEventListener("change", function () {
     $("btnSudah").disabled = !this.checked;
   });
 
   $("btnSalin").addEventListener("click", function () {
-    var btn = this, txt = String(state.pkg.price);
+    var btn = this, txt = String(state.total);
     function ok() { btn.textContent = "Tersalin"; setTimeout(function () { btn.textContent = "Salin nominal"; }, 1600); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(txt).then(ok, ok);
@@ -165,14 +182,16 @@
     row("Paket", state.pkg.name);
     row("Mata kuliah/topik", state.topik);
     row("Deadline", tgl(state.deadline));
-    row("Nominal", MS.rupiah(state.pkg.price));
+    row("Harga paket", MS.rupiah(state.pkg.price));
+    row("Kode unik", MS.rupiah(state.unique));
+    row("Total dibayar", MS.rupiah(state.total));
     row("Dibuat", now);
     row("Status", badge, true);
 
     var msg = "Saya sudah memesan dan membayar lewat QRIS di Malik Store.\n\n" +
       "Kode pesanan: " + state.code + "\n" +
       detailMessage().join("\n") + "\n" +
-      "Nominal dibayar: " + MS.rupiah(state.pkg.price) + "\n" +
+      "Nominal dibayar: " + MS.rupiah(state.total) + " (" + MS.rupiah(state.pkg.price) + " + kode unik " + MS.rupiah(state.unique) + ")\n" +
       "Waktu pesan: " + now +
       "\n\nBukti pembayaran saya lampirkan di chat ini. Mohon dicek ya. Terima kasih.";
     $("btnWa").href = MS.waLink(msg);

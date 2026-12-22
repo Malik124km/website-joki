@@ -85,7 +85,7 @@
         <summary>Setelah bayar, kenapa tidak langsung muncul "pembayaran berhasil"?</summary>
         <div class="faq-body">
           <p>Website ini belum terhubung ke sistem pembayaran otomatis, jadi tidak bisa mengecek sendiri apakah uangnya sudah masuk. Setelah kamu menekan "Saya sudah bayar", halaman akan menampilkan <strong>bukti pesanan</strong> dengan status menunggu verifikasi.</p>
-          <p>Pembayaran dinyatakan sah setelah admin mengecek mutasi dan membalas konfirmasi di WhatsApp. Simpan bukti pesanan dan bukti transfermu sampai konfirmasi itu datang.</p>
+          <p>Setelah admin mengecek dan mencocokkan pembayaranmu, kamu akan dikirimi <strong>link status terverifikasi</strong> lewat WhatsApp. Buka link itu untuk melihat status "terverifikasi" dan mencetaknya sebagai bukti. Simpan bukti transfermu sampai link itu datang.</p>
         </div>
       </details>
 
@@ -93,6 +93,22 @@
         <summary>Bagaimana kalau salah nominal?</summary>
         <div class="faq-body">
           <p>Kirim buktinya lewat WhatsApp dan jelaskan. Kalau kurang, kamu tinggal menambah selisihnya. Kalau lebih, kelebihannya dikembalikan.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Apa itu kode unik di nominal pembayaran?</summary>
+        <div class="faq-body">
+          <p>Tambahan kecil dari Rp0 sampai Rp200 di belakang harga paket, misalnya Rp70.047 untuk paket Rp70.000. Angkanya berganti terus, jadi tiap pembayaran punya nominal yang berbeda dan mudah dicocokkan dengan pesananmu.</p>
+          <p>Kode unik ini ikut dibayarkan sebagai bagian dari pembayaranmu, bukan biaya admin tersembunyi. Bayarlah <strong>persis</strong> sesuai nominal yang tampil, dalam 30 menit setelah halaman pembayaran dibuka.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Bagaimana cara tahu pembayaranku sudah terverifikasi?</summary>
+        <div class="faq-body">
+          <p>Admin akan mengirim link ke WhatsApp-mu. Link itu membuka halaman <a href="status.html">status pembayaran</a> yang memeriksa tanda tangan digital Malik Store langsung di browsermu. Kalau valid, muncul status terverifikasi berisi kode pesanan, nominal, dan paket, dan bisa dicetak atau disimpan sebagai PDF.</p>
+          <p>Link palsu tidak akan lolos pemeriksaan, jadi tidak ada yang bisa memalsukan status ini. Link hanya memuat kode pesanan, nominal, dan paket, tanpa nama atau data pribadimu.</p>
         </div>
       </details>
 
@@ -153,11 +169,12 @@
       <ul class="foot-links">
         <li><a href="harga.html">Harga</a></li>
         <li><a href="faq.html">FAQ</a></li>
+        <li><a href="status.html">Cek status</a></li>
         <li><a href="privasi.html">Privasi dan syarat</a></li>
         <li><a data-wa="Saya ingin bertanya sebelum memesan.">WhatsApp</a></li>
       </ul>
     </div>
-    <p class="foot-small">&copy; <span data-year>2026</span> Malik Store all rights reserved.</p>
+    <p class="foot-small">&copy; <span data-year>2026</span> Malik Store. Tanpa login, tanpa menyimpan data pelanggan.</p>
   </div>
 </footer>
 
