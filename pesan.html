@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pesan · Malik Store</title>
+<meta name="description" content="Pesan jasa pembuatan website tugas kuliah. Isi detail, bayar pakai QRIS, lalu kirim bukti lewat WhatsApp. Tanpa login dan tanpa menyimpan data.">
+<link rel="icon" href="assets/img/mascot.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700..800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-anim');setTimeout(function(){document.documentElement.classList.remove('js-anim')},4500)}</script>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a href="index.html" class="logo"><img src="assets/img/mascot.svg" alt="" width="38" height="38">malik store</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">menu</button>
+    <nav class="nav" id="nav" aria-label="Navigasi utama">
+      <a href="harga.html">harga</a>
+      <a href="faq.html">faq</a>
+      <a href="privasi.html">privasi</a>
+      <a href="pesan.html" class="btn btn-butter" aria-current="page">pesan</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap page-head no-print">
+    <h1>pesan tugasmu.</h1>
+    <p>Tiga langkah, tanpa daftar akun. Isianmu hanya ada di halaman ini dan tidak disimpan di mana pun.</p>
+  </div>
+
+  <div class="wrap order">
+    <div>
+      <ol class="stepper no-print" aria-label="Langkah pemesanan">
+        <li data-step-ind="1" class="is-on"><span>1</span>Detail</li>
+        <li data-step-ind="2"><span>2</span>Bayar</li>
+        <li data-step-ind="3"><span>3</span>Bukti</li>
+      </ol>
+
+      <!-- LANGKAH 1 -->
+      <section class="panel" data-step="1" aria-labelledby="s1">
+        <h2 id="s1">ceritakan tugasmu.</h2>
+        <p class="sub">Nama panggilan saja sudah cukup. Tidak perlu data pribadi lain.</p>
+        <form id="formDetail" novalidate>
+          <div class="field">
+            <label for="nama">Nama panggilan</label>
+            <input type="text" id="nama" name="nama" autocomplete="off" maxlength="40" required>
+            <p class="err" data-err="nama" hidden>Isi nama panggilanmu dulu.</p>
+          </div>
+
+          <fieldset class="field">
+            <legend>Pilih paket</legend>
+            <div class="choice-grid" id="paketChoices"></div>
+            <p class="err" data-err="paket" hidden>Pilih salah satu paket.</p>
+          </fieldset>
+
+          <div class="field">
+            <label for="topik">Mata kuliah dan topik tugas</label>
+            <input type="text" id="topik" name="topik" autocomplete="off" maxlength="120" placeholder="Contoh: Pemrograman Web, toko online sederhana" required>
+            <p class="err" data-err="topik" hidden>Tulis mata kuliah atau topik tugasnya.</p>
+          </div>
+
+          <div class="field">
+            <label for="deadline">Deadline</label>
+            <input type="date" id="deadline" name="deadline" required>
+            <p class="err" data-err="deadline" hidden>Pilih tanggal deadline.</p>
+          </div>
+
+          <div class="field">
+            <label for="catatan">Catatan <span class="hint">(opsional)</span></label>
+            <textarea id="catatan" name="catatan" maxlength="500" placeholder="Fitur yang diminta, tema warna, atau hal lain yang perlu kami tahu."></textarea>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn btn-jam" id="btnLanjut">Lanjut ke pembayaran</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- LANGKAH 2 -->
+      <section class="panel" data-step="2" aria-labelledby="s2" hidden>
+        <h2 id="s2">bayar pakai qris.</h2>
+        <p class="sub">Scan dari m-banking atau e-wallet apa saja. Nominal diketik sendiri, jadi pastikan sama persis.</p>
+
+        <div class="qris-box">
+          <img id="qrisImg" alt="Kode QRIS merchant MALIK STORE" width="260" height="368">
+          <div>
+            <div class="amount">
+              <small>Nominal yang dibayar</small>
+              <strong id="nominal">Rp0</strong>
+              <div class="copy-row">
+                <code id="nominalAngka">0</code>
+                <button type="button" class="btn btn-line btn-small" id="btnSalin">Salin nominal</button>
+              </div>
+            </div>
+            <ol class="howto">
+              <li>Buka aplikasi bank atau e-wallet, pilih scan QRIS.</li>
+              <li>Cek nama merchant: <strong id="merchant">MALIK STORE</strong>.</li>
+              <li>Ketik nominal persis seperti di atas, lalu bayar.</li>
+              <li>Screenshot bukti pembayaranmu.</li>
+            </ol>
+          </div>
+        </div>
+
+        <label class="confirm">
+          <input type="checkbox" id="chkBayar">
+          <span>Saya sudah membayar sesuai nominal dan sudah menyimpan bukti pembayaran.</span>
+        </label>
+
+        <div class="actions">
+          <button type="button" class="btn btn-line" id="btnKembali">Kembali</button>
+          <button type="button" class="btn btn-jam" id="btnSudah" disabled>Saya sudah bayar</button>
+        </div>
+      </section>
+
+      <!-- LANGKAH 3 -->
+      <section class="panel" data-step="3" aria-labelledby="s3" hidden>
+        <div class="done-top">
+          <div class="check" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <div>
+            <h2 id="s3">pesananmu tercatat.</h2>
+            <p class="sub" style="margin:0">Satu langkah lagi: kirim bukti pembayaran lewat WhatsApp.</p>
+          </div>
+        </div>
+
+        <div class="receipt" id="receipt" aria-label="Bukti pesanan"></div>
+
+        <ol class="timeline" aria-label="Status pesanan">
+          <li class="ok"><i></i><div><strong>Pesanan dibuat</strong><small>Detail tugas sudah kamu isi.</small></div></li>
+          <li class="ok"><i></i><div><strong>Pembayaran dikirim</strong><small>Kamu sudah scan dan membayar QRIS.</small></div></li>
+          <li class="now"><i></i><div><strong>Menunggu verifikasi admin</strong><small>Kirim bukti ke WhatsApp. Admin mengecek mutasi lalu membalas konfirmasi.</small></div></li>
+          <li><i></i><div><strong>Pengerjaan dimulai</strong><small>Setelah pembayaran dikonfirmasi.</small></div></li>
+        </ol>
+
+        <p style="margin-bottom:1.2rem;color:var(--muted)">Pembayaran dianggap sah setelah admin membalas konfirmasi di WhatsApp. Simpan bukti pesanan ini sampai konfirmasi datang.</p>
+
+        <div class="actions">
+          <a class="btn btn-jam" id="btnWa" target="_blank" rel="noopener">Kirim bukti ke WhatsApp</a>
+          <button type="button" class="btn btn-line" id="btnCetak">Simpan sebagai PDF</button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="summary no-print" aria-label="Ringkasan pesanan">
+      <h2>ringkasan</h2>
+      <dl>
+        <div><dt>Paket</dt><dd id="sumPaket">Belum dipilih</dd></div>
+        <div><dt>Deadline</dt><dd id="sumDeadline">Belum diisi</dd></div>
+      </dl>
+      <div class="total"><span>Total</span><strong id="sumTotal">Rp0</strong></div>
+      <p class="privacy">Data di halaman ini hanya disimpan di memori browser dan hilang saat halaman ditutup.</p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="index.html" class="logo"><img src="assets/img/mascot.svg" alt="" width="38" height="38">malik store</a>
+        <p style="margin-top:.7rem">Jasa pembuatan website dan tugas kuliah.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="harga.html">Harga</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="privasi.html">Privasi dan syarat</a></li>
+        <li><a data-wa="Saya ingin bertanya sebelum memesan.">WhatsApp</a></li>
+      </ul>
+    </div>
+    <p class="foot-small">&copy; <span data-year>2026</span> Malik Store. Tanpa login, tanpa menyimpan data pelanggan.</p>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/anim.js"></script>
+<script src="assets/js/pesan.js"></script>
+</body>
+</html>
